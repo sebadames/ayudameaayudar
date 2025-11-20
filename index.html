@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ayúdame a Ayudar - Programa de beneficencia con Operación Sonrisas 2025 para niños de Montemorelos">
+  <title>Ayúdame a Ayudar - Operación Sonrisas 2025</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      padding: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff6b6b;
+      font-weight: 600;
+      transition: color 0.3s;
+      padding: 0.5rem 1rem;
+    }
+
+    nav a:hover {
+      color: #ee5a6f;
+      background: #fff5f5;
+      border-radius: 4px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #ffd93d 0%, #ffb93d 100%);
+      padding: 4rem 1rem;
+      text-align: center;
+      color: #2c2c2c;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #d63447;
+    }
+
+    .hero .subtitle {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      font-size: 1.2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #d63447;
+      color: white;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(214, 52, 71, 0.3);
+    }
+
+    .cta-button:hover {
+      background: #c92a3e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(214, 52, 71, 0.4);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      color: #d63447;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 1.6rem;
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+    }
+
+    section p, section ul {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 4px solid #ff6b6b;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+      color: #d63447;
+      margin-bottom: 1rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .card ul li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+      border-left: 5px solid #d63447;
+      padding: 2rem;
+      margin: 2rem 0;
+      border-radius: 8px;
+    }
+
+    .highlight-box h3 {
+      color: #d63447;
+      margin-bottom: 1rem;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #d63447;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    /* Contact Section */
+    .contact-info {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-top: 2rem;
+    }
+
+    .contact-info h3 {
+      color: #d63447;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-info a {
+      color: #ff6b6b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c2c2c;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.4rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      section h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Ayúdame a Ayudar</h1>
+    <p>Un programa de beneficencia nacido del corazón</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#operacion-sonrisas">Operación Sonrisas</a></li>
+      <li><a href="#como-ayudar">Cómo Ayudar</a></li>
+      <li><a href="#mision">Misión</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="hero">
+    <h2>Operación Sonrisas 2025</h2>
+    <p class="subtitle">Conviértete en padrino de un niño</p>
+    <p>Juntos podemos transformar la vida de niños y niñas de escuelas primarias y secundarias de Montemorelos. Tu apoyo puede hacer la diferencia.</p>
+    <a href="#como-ayudar" class="cta-button">Quiero Ser Padrino</a>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Operación Sonrisas Section -->
+    <section id="operacion-sonrisas">
+      <h2>Operación Sonrisas 2025</h2>
+
+      <div class="highlight-box">
+        <h3>Nuestro Evento Principal</h3>
+        <p><strong>Operación Sonrisas</strong> es el corazón de nuestro programa de beneficencia. Este 2025, buscamos padrinos comprometidos que deseen apoyar a niños de escuelas primarias y secundarias de Montemorelos, brindándoles oportunidades para crecer, aprender y sonreír.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Niños necesitan apoyo</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">25</span>
+          <span class="stat-label">Escuelas participantes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">2025</span>
+          <span class="stat-label">Año de cambio</span>
+        </div>
+      </div>
+
+      <h3>¿En qué consiste?</h3>
+      <p>Operación Sonrisas 2025 es un programa de apadrinamiento que conecta a personas generosas con niños y niñas que necesitan apoyo para continuar sus estudios y tener acceso a materiales educativos, uniformes, útiles escolares y apoyo nutricional.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Primaria</h3>
+          <p><strong>Niños de 6 a 12 años</strong></p>
+          <ul>
+            <li>Útiles escolares completos</li>
+            <li>Uniformes y calzado</li>
+            <li>Apoyo nutricional</li>
+            <li>Material didáctico</li>
+            <li>Seguimiento académico</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Secundaria</h3>
+          <p><strong>Adolescentes de 13 a 15 años</strong></p>
+          <ul>
+            <li>Útiles y material escolar</li>
+            <li>Uniformes deportivos</li>
+            <li>Apoyo en transporte</li>
+            <li>Becas de estudio</li>
+            <li>Mentoría educativa</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Beneficios</h3>
+          <p><strong>Para toda la comunidad</strong></p>
+          <ul>
+            <li>Reducción de deserción escolar</li>
+            <li>Mejor rendimiento académico</li>
+            <li>Fortalecimiento familiar</li>
+            <li>Esperanza y motivación</li>
+            <li>Comunidad más unida</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo Ayudar Section -->
+    <section id="como-ayudar">
+      <h2>Cómo Puedes Ayudar</h2>
+
+      <h3>Conviértete en Padrino</h3>
+      <p>Ser padrino es un compromiso de amor y esperanza. Puedes elegir entre diferentes formas de apoyo:</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Padrino Individual</h3>
+          <p>Apoya a un niño específico durante todo el ciclo escolar</p>
+          <p><strong>Beneficios del padrino:</strong></p>
+          <ul>
+            <li>Comunicación con tu ahijado</li>
+            <li>Reportes de progreso</li>
+            <li>Fotografías y cartas</li>
+            <li>Certificado de padrino</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Padrino Mensual</h3>
+          <p>Contribución mensual que apoya el programa general</p>
+          <p><strong>Tu aporte ayuda a:</strong></p>
+          <ul>
+            <li>Múltiples niños</li>
+            <li>Compra de materiales</li>
+            <li>Eventos especiales</li>
+            <li>Mejoras en escuelas</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Donación Única</h3>
+          <p>Cualquier aporte es valioso y bienvenido</p>
+          <p><strong>Puedes donar:</strong></p>
+          <ul>
+            <li>Útiles escolares</li>
+            <li>Ropa y calzado</li>
+            <li>Alimentos no perecederos</li>
+            <li>Apoyo económico</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>¡Cada Aporte Cuenta!</h3>
+        <p>No importa el tamaño de tu contribución, cada peso, cada útil escolar, cada palabra de aliento hace la diferencia en la vida de un niño. Juntos podemos crear un futuro mejor para Montemorelos.</p>
+      </div>
+    </section>
+
+    <!-- Misión Section -->
+    <section id="mision">
+      <h2>Nuestra Misión</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Visión</h3>
+          <p>Ser el programa de beneficencia más impactante de Montemorelos, transformando la vida de cada niño a través de la educación, el amor y el apoyo comunitario.</p>
+        </div>
+
+        <div class="card">
+          <h3>Misión</h3>
+          <p>Crear una red de solidaridad que garantice que ningún niño abandone sus estudios por falta de recursos, brindando apoyo integral a estudiantes de primaria y secundaria.</p>
+        </div>
+
+        <div class="card">
+          <h3>Valores</h3>
+          <ul>
+            <li>Solidaridad</li>
+            <li>Transparencia</li>
+            <li>Compromiso</li>
+            <li>Amor al prójimo</li>
+            <li>Responsabilidad social</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>¿Por qué Montemorelos?</h3>
+        <p>Montemorelos es nuestra comunidad, nuestro hogar. Conocemos de cerca las necesidades de las familias y el potencial increíble de nuestros niños. Creemos que invirtiendo en la educación de nuestros pequeños, estamos construyendo un futuro mejor para todos.</p>
+      </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+
+      <div class="contact-info">
+        <h3>¿Quieres ser parte de este cambio?</h3>
+        <p>Nos encantaría conocerte y trabajar juntos para cambiar vidas. Contáctanos por cualquiera de estos medios:</p>
+
+        <p><strong>Ubicación:</strong> Montemorelos, Nuevo León, México</p>
+        <p><strong>Email:</strong> <a href="mailto:contacto@ayudameaayudar.org">contacto@ayudameaayudar.org</a></p>
+        <p><strong>Redes Sociales:</strong> Síguenos para conocer historias inspiradoras y novedades del programa</p>
+
+        <div class="highlight-box" style="margin-top: 2rem;">
+          <h3>Proceso para ser Padrino</h3>
+          <ol style="padding-left: 2rem; line-height: 2;">
+            <li>Contáctanos por email o redes sociales</li>
+            <li>Te proporcionaremos información detallada del programa</li>
+            <li>Elegirás la modalidad de apoyo que prefieras</li>
+            <li>Te asignaremos un niño o comenzarás tu contribución</li>
+            <li>¡Comienza a cambiar vidas!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Ayúdame a Ayudar - Operación Sonrisas 2025</strong></p>
+    <p>Un programa de beneficencia para los niños de Montemorelos</p>
+    <p>&copy; 2025 Ayúdame a Ayudar. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
